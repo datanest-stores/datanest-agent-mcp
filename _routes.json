@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/mcp",
+    "/mcp/*",
+    "/api",
+    "/api/*",
+    "/health",
+    "/.well-known/mcp.json",
+    "/.well-known/ai-plugin.json"
+  ],
+  "exclude": []
+}
