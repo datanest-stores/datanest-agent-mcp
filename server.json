@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.pages.datanest-stores/store",
-  "description": "Search, preview and buy digital developer products from Datanest Stores (Stripe or x402 USDC).",
-  "version": "1.0.2",
+  "description": "Search, preview and buy digital developer products from Datanest Stores (Stripe Checkout).",
+  "version": "1.0.3",
   "websiteUrl": "https://datanest-stores.com/agents",
   "repository": {
     "url": "https://github.com/datanest-stores/datanest-agent-mcp",
