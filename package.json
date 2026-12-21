@@ -1,6 +1,6 @@
 {
   "name": "datanest-agent-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "Datanest agent commerce layer: remote MCP server and agent HTTP API for searching Datanest developer products and preparing buyer-authorized Stripe checkout links (Cloudflare Pages Functions).",
