@@ -63,16 +63,42 @@ export class CatalogRepository {
   constructor(products: CatalogProduct[] = CATALOG.products) {
     this.products = products;
     this.byId = new Map();
+    const bareCount = new Map<string, number>();
     for (const p of products) {
       this.byId.set(p.product_id.toLowerCase(), p);
-      // Also index by bare slug when unambiguous.
+      if (p.sku) this.byId.set(p.sku.toLowerCase(), p);
       const bare = p.slug.toLowerCase();
-      if (!this.byId.has(bare)) this.byId.set(bare, p);
+      bareCount.set(bare, (bareCount.get(bare) ?? 0) + 1);
+    }
+    // Index a bare slug only when it is unique across the catalogue.
+    // A previous first-wins index made resolve("shared-slug") return the
+    // first store's product and skip the ambiguity error below.
+    for (const p of products) {
+      const bare = p.slug.toLowerCase();
+      if ((bareCount.get(bare) ?? 0) === 1 && !this.byId.has(bare)) {
+        this.byId.set(bare, p);
+      }
     }
   }
 
   get baseUrl(): string {
     return CATALOG.base_url;
+  }
+
+  /**
+   * Public (published) catalogue stats — the single source of truth for every
+   * "N stores / N products" statement in MCP instructions and discovery files.
+   * Unpublished/unlisted stores and products are excluded.
+   */
+  publishedStats(): { stores: number; products: number; bundles: number; items: number } {
+    const live = this.products.filter((p) => p.published);
+    const bundles = live.filter((p) => p.is_bundle).length;
+    return {
+      stores: new Set(live.map((p) => p.store)).size,
+      products: live.length - bundles,
+      bundles,
+      items: live.length,
+    };
   }
 
   /** Resolve a product by `store:slug`, bare slug, or sku. Throws if not found. */

@@ -1,8 +1,8 @@
 # Datanest agent MCP
 
 The agent commerce layer behind [Datanest](https://datanest-stores.com), a store for
-production-ready digital developer products (code toolkits, templates, cheatsheets): 402 catalogue
-items (360 products and 42 bundles) across 30 stores. Buyers pay by card through Stripe Checkout.
+production-ready digital developer products (code toolkits, templates, cheatsheets): 410 catalogue
+items (366 products and 44 bundles) across 30 stores. Buyers pay by card through Stripe Checkout.
 It runs as Cloudflare Pages Functions and exposes the catalogue to AI agents in two ways:
 
 | Surface | Where | Notes |
@@ -48,7 +48,7 @@ Requires Node.js 20+.
 ```bash
 npm ci
 npm run typecheck
-npm test            # 203 tests pass, 6 more are skipped (see test/fork)
+npm test            # 207 tests pass, 6 more are skipped (see test/fork)
 npm run build       # writes dist/_worker.js and dist/functions/[[path]].js
 ```
 
@@ -57,7 +57,7 @@ with `X402_FORK=1` and a local [Foundry](https://getfoundry.sh) `anvil` binary.
 
 ## About the bundled catalogue
 
-`data/catalog.json` is a snapshot (402 items: 360 products and 42 bundles, 30 stores; taken 2026-12-21) of the public catalogue at
+`data/catalog.json` is a snapshot (410 items: 366 products and 44 bundles, 30 stores; taken 2026-12-22) of the public catalogue at
 [datanest-stores.com/catalog.json](https://datanest-stores.com/catalog.json), embedded at
 build time so read paths need no database. It does not contain Stripe price IDs or payment
 links, so `create_checkout_link` will not work against it. To run your own instance, replace

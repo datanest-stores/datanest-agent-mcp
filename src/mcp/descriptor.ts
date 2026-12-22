@@ -23,10 +23,13 @@ function base(env: Env): string {
 
 export function mcpDescriptor(env: Env): Record<string, unknown> {
   const b = base(env);
+  const st = catalog.publishedStats();
   return {
     name: 'datanest-stores',
     description:
-      'Datanest — production-ready digital technical products (code toolkits, templates, cheatsheets) across ~50 specialist stores. Search the catalogue, inspect products, get previews, and prepare verified Stripe checkout links.',
+      'Datanest — production-ready digital technical products (code toolkits, templates, cheatsheets) across ' +
+      `${st.stores} specialist stores (${st.items} catalogue items: ${st.products} products plus ${st.bundles} bundles). ` +
+      'Search the catalogue, inspect products, get previews, and prepare verified Stripe checkout links.',
     protocol: 'mcp',
     protocol_version: '2025-06-18',
     transport: 'streamable-http',
@@ -43,6 +46,7 @@ export function mcpDescriptor(env: Env): Record<string, unknown> {
 
 export function aiPluginManifest(env: Env): Record<string, unknown> {
   const b = base(env);
+  const st = catalog.publishedStats();
   return {
     schema_version: 'v1',
     name_for_human: 'Datanest Stores',
@@ -50,7 +54,7 @@ export function aiPluginManifest(env: Env): Record<string, unknown> {
     description_for_human:
       'Search and buy Datanest’s production-ready digital developer products.',
     description_for_model:
-      'Access Datanest’s catalogue of 500+ MIT-licensed digital technical products. Use the MCP server for search/details/preview/compare and to prepare verified Stripe checkout links (buyer authorizes payment). Products marked unaudited/deprecated cannot be purchased via agent checkout.',
+      `Access Datanest’s catalogue of ${st.items} commercially licensed digital technical products (${st.products} products plus ${st.bundles} bundles across ${st.stores} specialist stores). Use the MCP server for search/details/preview/compare and to prepare verified Stripe checkout links (buyer authorizes payment). Products marked unaudited/deprecated cannot be purchased via agent checkout.`,
     api: {
       type: 'openapi',
       url: `${b}/openapi.yaml`,
@@ -69,6 +73,7 @@ export function aiPluginManifest(env: Env): Record<string, unknown> {
 export function catalogStats(): { total: number; sellable: number; stores: number } {
   const all = catalog.search({ includeUnsellable: true, pageSize: 1 });
   const sell = catalog.search({ pageSize: 1 });
-  const stores = new Set(catalog.allIds().map((id) => id.split(':')[0])).size;
+  // Published stores only: unlisted/unpublished stores are never counted.
+  const stores = catalog.publishedStats().stores;
   return { total: all.total, sellable: sell.total, stores };
 }
